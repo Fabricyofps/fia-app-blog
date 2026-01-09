@@ -1,35 +1,112 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { useAuth } from "@/libs/stores/AuthStore";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function TabsLayout() {
+  const { user } = useAuth();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const getScreenOptions = () => ({
+    headerShown: false,
+    tabBarActiveTintColor: "#EC4899",
+    tabBarInactiveTintColor: "#6B7280",
+  });
+
+  const routesAluno = [
+    {
+      name: "index",
+      options: {
+        title: "Home",
+        tabBarIcon: () => <Ionicons name="home" size={16} />,
+      },
+    },
+    {
+      name: "settings",
+      options: {
+        title: "Configurações",
+        tabBarIcon: () => <Ionicons name="settings" size={16} />,
+      },
+    },
+    {
+      name: "users/create",
+      options: {
+        href: null,
+      },
+    },
+    {
+      name: "users/students",
+      options: {
+        href: null,
+      },
+    },
+    {
+      name: "users/professors",
+      options: {
+        href: null,
+      },
+    },
+    {
+      name: "post",
+      options: {
+        href: null,
+      },
+    },
+  ];
+
+  const routesProfessor = [
+    {
+      name: "index",
+      options: {
+        title: "Home",
+        tabBarIcon: () => <Ionicons name="home" size={16} />,
+      },
+    },
+    {
+      name: "post",
+      options: {
+        href: null,
+      },
+    },
+    {
+      name: "users/create",
+      options: {
+        href: null,
+      },
+    },
+    {
+      name: "users/students",
+      options: {
+        title: "Estudantes",
+        tabBarIcon: () => <Ionicons name="people-circle" size={16} />,
+      },
+    },
+    {
+      name: "users/professors",
+      options: {
+        title: "Professores",
+        tabBarIcon: () => <Ionicons name="person-sharp" size={16} />,
+      },
+    },
+    {
+      name: "settings",
+      options: {
+        title: "Configurações",
+        tabBarIcon: () => <Ionicons name="settings" size={16} />,
+      },
+    },
+  ];
+
+  // Seleciona qual array usar
+  const routes = user?.role === "professor" ? routesProfessor : routesAluno;
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+    <Tabs screenOptions={getScreenOptions()}>
+      {routes.map((route) => (
+        <Tabs.Screen
+          key={route.name}
+          name={route.name}
+          options={route.options}
+        />
+      ))}
     </Tabs>
   );
 }
